@@ -15,10 +15,14 @@ Sphere::Sphere(const Vector3& _center, double _radius) {
 	}
 }
 
-bool Sphere::Hit(const Ray& ray) const {
+bool Sphere::Hit(const Ray& ray, double& t) const {
 	Vector3 oc = ray.origin - center;
 
 	double a = ray.direction.Dot(ray.direction);
+	if (a == 0) {
+		return false;
+	}
+
 	double b = 2 * oc.Dot(ray.direction);
 	double c = oc.Dot(oc) - radius * radius;
 
@@ -31,7 +35,21 @@ bool Sphere::Hit(const Ray& ray) const {
 	double t1 = (-b - std::sqrt(D)) / (2 * a);
 	double t2 = (-b + std::sqrt(D)) / (2 * a);
 
-	if (t1 < 0 && t2 < 0) {
+	if (t1 > 0 && t2 > 0) {
+		if (t1 > t2) {
+			t = t2;
+		}
+		else {
+			t = t1;
+		}
+	}
+	else if (t1 > 0) {
+		t = t1;
+	}
+	else if (t2 > 0) {
+		t = t2;
+	}
+	else {
 		return false;
 	}
 

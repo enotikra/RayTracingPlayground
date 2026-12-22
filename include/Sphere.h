@@ -9,5 +9,5 @@ public:
 	Sphere();
 	Sphere(const Vector3& _center, double _radius);
 
-	bool Hit(const Ray& ray) const;
+	bool Hit(const Ray& ray, double& t) const;
 };
